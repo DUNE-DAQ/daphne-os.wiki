@@ -1,5 +1,10 @@
 # Offset gain: full-configuration check
 
+Follow-up: the [unsaturated local sweep](DAPHNE-015-offset-gain-sweep) confirms
+approximately doubled slopes on all 40 channels; 36/40 meet the same baseline
+criterion across five points. The results below preserve the earlier full
+configuration and single-point comparisons.
+
 **Full configuration first: all five AFEs now align, including AFE0.**
 No alignment code was changed. DAPHNE-015 runs the offset-gain server fix
 `b631271`, with unchanged self-trigger firmware `0x03F17F1B`.

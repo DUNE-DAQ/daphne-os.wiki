@@ -213,6 +213,10 @@ The final initialized [analog comparison](DAPHNE-015-offset-gain-verification)
 passes the 164-count criterion on 37/40 channels (maximum difference 236;
 repeat drift at most 5.5). The earlier uninitialized 32-channel result is
 superseded. Test client `8da57ac` brackets A/B/A before the clipping control.
+The later [nearby-code sweep](DAPHNE-015-offset-gain-sweep), client `877caa7`,
+confirms x2/x1 slopes of 1.934–2.062 on all 40 channels; 36/40 meet the same
+baseline criterion across five points. It requires prior full initialization
+and makes no server, bias or AFE-configuration changes.
 
 Use the verification client from the same corrected source: its invalid-gain
 probe is now **3**, not 1. An old gain=1 rejection probe becomes a valid
