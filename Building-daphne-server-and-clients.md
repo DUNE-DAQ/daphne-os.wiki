@@ -213,7 +213,15 @@ just to get past validation.
    hardware-owning server.
 5. Install the candidate as `/usr/bin/daphneServer`; retain the existing service
    arguments and libraries unless their replacement was explicitly qualified.
-6. Restart, inspect status/journal, and run the protocol/register checks.
+6. Start `daphne-runtime.target`, inspect status/journal, and run the
+   protocol/register checks. Starting only `daphne.service` does not restore
+   the target's active state.
+
+Important: the current systemd dependencies propagate an explicit server stop
+to the runtime target and its other services. The next start can reload the
+**same installed FPGA application**. Treat the update as a runtime maintenance
+window, not a process-only restart preserving acquisition state. This was
+observed on DAPHNE-015; no replacement firmware file was flashed.
 
 This does not change MAC/IP settings, DHCP, SSH keys, U-Boot or partitions.
 For a later OS image release, the current PetaLinux recipe packages a
