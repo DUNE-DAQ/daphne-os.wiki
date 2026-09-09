@@ -207,7 +207,9 @@ It maps to AD5327 bit 13 = 0/1, as specified in the
 The existing DAQ client already sends 1/2; do not erase that field or cast it
 directly to bool. Explicit x1/x2 retains the client's offset limits 2700/1500;
 0/omitted preserves legacy x1 behavior. Host tests and the ARM64 build pass;
-this follow-up is not yet installed or analog-qualified on DAPHNE-015.
+this aggregate-handler follow-up is not yet installed. A subsequent
+[analog comparison](DAPHNE-015-offset-gain-verification) through the existing
+low-level command passed on 32 channels (within 2 ADC counts); AFE0 is excluded.
 
 Use the verification client from the same corrected source: its invalid-gain
 probe is now **3**, not 1. An old gain=1 rejection probe becomes a valid
