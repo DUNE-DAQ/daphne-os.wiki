@@ -1,5 +1,7 @@
 Companion to the [short deployment guide](DAPHNE-015-reflash-2026-09-09).
 These are campaign-specific scripts, not a generic fleet installer.
+For what each edit means and why it was needed, see
+[Bundle patches explained, without secrets](DAPHNE-015-bundle-patches-explained).
 
 ## Code
 

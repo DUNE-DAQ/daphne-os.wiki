@@ -1,6 +1,9 @@
 We patched an existing OS image, loaded it into RAM, and wrote it to eMMC.
 No OS compilation, FPGA rebuild, JTAG, or Vivado Lab was needed.
 
+For the plain-language before/after explanation, see
+[Bundle patches explained, without secrets](DAPHNE-015-bundle-patches-explained).
+
 ## The saved bundle
 
 On `np04-onl-004.cern.ch`:
