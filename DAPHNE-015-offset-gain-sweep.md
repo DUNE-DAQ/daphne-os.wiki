@@ -67,5 +67,6 @@ It contains raw captures, the report, source/client and protobuf modules.
 602 protocol exchanges; exit 2 means the comparison did not fully pass,
 not an execution failure. Earlier bundles remain intact.
 
-Next software correction: explicit zero-BIAS handling in aggregate Configure,
-preserving generator-enable policy and accounting for omitted-field compatibility.
+The subsequent [aggregate zero-BIAS correction](DAPHNE-015-aggregate-zero-bias)
+is now deployed and tested, with generator-enable policy unchanged. This page
+preserves the earlier offset sweep's measurements and server provenance.

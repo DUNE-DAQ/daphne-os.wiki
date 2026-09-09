@@ -218,6 +218,13 @@ confirms x2/x1 slopes of 1.934–2.062 on all 40 channels; 36/40 meet the same
 baseline criterion across five points. It requires prior full initialization
 and makes no server, bias or AFE-configuration changes.
 
+Current DAPHNE-015 server is `53b6566`: it additionally fixes
+[aggregate zero-BIAS writes](DAPHNE-015-aggregate-zero-bias). Every present
+AFE entry applies its BIAS code, including a default/omitted scalar zero;
+no field numbers/types or generator-enable policy changed. The zero-only
+hardware verifier is `df7d441`. Six ARM tests and both direct aggregate
+zero-BIAS configurations pass; nonzero hardware bias was not tested.
+
 Use the verification client from the same corrected source: its invalid-gain
 probe is now **3**, not 1. An old gain=1 rejection probe becomes a valid
 Configure request on the fixed server and asserts the generator-enable bit.

@@ -10,7 +10,9 @@ No alignment code was changed. DAPHNE-015 runs the offset-gain server fix
 `b631271`, with unchanged self-trigger firmware `0x03F17F1B`.
 
 BIASCTRL and all five BIAS codes were explicitly written to **0** before full
-Configure. This matters: aggregate `v_bias=0` currently skips the DAC write.
+Configure. The server used in these runs skipped aggregate `v_bias=0` writes.
+That is now [fixed and deployed](DAPHNE-015-aggregate-zero-bias); the new
+dedicated test verifies aggregate zero writes without this workaround.
 The existing generator-enable policy was retained; enable is distinct from a
 nonzero BIASCTRL request. No nonzero bias was requested.
 
