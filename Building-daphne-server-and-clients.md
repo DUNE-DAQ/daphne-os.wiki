@@ -206,14 +206,18 @@ It maps to AD5327 bit 13 = 0/1, as specified in the
 [datasheet, p. 17](https://www.analog.com/media/en/technical-documentation/data-sheets/ad5307_5317_5327.pdf).
 The existing DAQ client already sends 1/2; do not erase that field or cast it
 directly to bool. Explicit x1/x2 retains the client's offset limits 2700/1500;
-0/omitted preserves legacy x1 behavior. Host tests and the ARM64 build pass;
-this aggregate-handler follow-up is not yet installed. A subsequent
-[analog comparison](DAPHNE-015-offset-gain-verification) through the existing
-low-level command passed on 32 channels (within 2 ADC counts); AFE0 is excluded.
+0/omitted preserves legacy x1 behavior. This follow-up is now installed on
+DAPHNE-015; six C++ tests pass on host and board. Full zero-bias Configure
+works on all 40 channels, and all five AFEs align after full initialization.
+The final initialized [analog comparison](DAPHNE-015-offset-gain-verification)
+passes the 164-count criterion on 37/40 channels (maximum difference 236;
+repeat drift at most 5.5). The earlier uninitialized 32-channel result is
+superseded. Test client `8da57ac` brackets A/B/A before the clipping control.
 
 Use the verification client from the same corrected source: its invalid-gain
 probe is now **3**, not 1. An old gain=1 rejection probe becomes a valid
-Configure request on the fixed server and can enable HV. The DAC has no
+Configure request on the fixed server and asserts the generator-enable bit.
+This is separate from requesting a nonzero BIASCTRL value. The DAC has no
 hardware readback, so software tests do not prove the analog offset response.
 
 ## 5. Installing is a separate, controlled step
