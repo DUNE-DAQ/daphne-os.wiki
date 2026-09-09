@@ -1,5 +1,9 @@
 # DAPHNE-015: temperature and voltage telemetry
 
+Follow-up: [the schematic-backed carrier/services update](DAPHNE-015-carrier-telemetry-and-services)
+resolves the ADC bus binding and GeneralInfo carrier temperature. This page
+retains the older deployment's results and limitations.
+
 Server `2dd11b9` deployed; self-trigger firmware `0x03F17F1B` unchanged.
 Application update only: no OS reflash or Vivado needed.
 
