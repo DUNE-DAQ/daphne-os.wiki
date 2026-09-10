@@ -29,7 +29,7 @@ not the host unit-test route.
 On a Debian-like build workstation, prerequisites include:
 
 ```bash
-sudo apt-get install cmake make g++-aarch64-linux-gnu libi2c-dev python3-venv
+sudo apt-get install cmake make g++-aarch64-linux-gnu libi2c-dev libsystemd-dev python3-venv
 ```
 
 Obtain the **verified ARM64 dependency directory from the matching runtime
@@ -60,7 +60,12 @@ reports `30.1`; check the actual release pairing before treating the warning
 as a mismatch. For another PetaLinux release, recheck toolchain/sysroot and
 runtime compatibility rather than assuming these binaries are portable.
 
-From the root of the selected `daphne-os` checkout, edit `DEPS`:
+The current server also needs `systemd/sd-bus.h` and **ARM64** `libsystemd.so.0`
+plus its transitive link dependencies. Supply them from the matching SDK or
+verified cross-build inputs. The workstation's `libsystemd-dev` does not supply
+an ARM64 runtime library. Do not copy these OS libraries onto the board.
+
+From the root of the selected checkout, edit all dependency paths:
 
 ```bash
 SRC="$PWD/daphne-server"
@@ -69,11 +74,16 @@ DEPS="/path/to/verified/deps"
 PB="$DEPS/protobuf-30.1"
 ABSL="$DEPS/abseil-cpp-20250127.0"
 TLIB="$DEPS/target/lib"
+SYSTEMD_HEADERS="/path/to/verified/systemd-headers/usr/include"
+SYSTEMD_LIB="/path/to/verified/arm-systemd/usr/lib/aarch64-linux-gnu"
+SYSTEMD_EXTRA_LIB="/path/to/verified/arm-systemd/lib/aarch64-linux-gnu"
 
 git rev-parse HEAD
 aarch64-linux-gnu-g++ -dumpmachine
 "$DEPS/protobuf-30.1-host/bin/protoc" --version
 test ! -e "$OUT"                         # choose a fresh build directory
+test -r "$SYSTEMD_HEADERS/systemd/sd-bus.h"
+readelf -h "$SYSTEMD_LIB/libsystemd.so.0" | grep -E 'Class|Machine'
 
 cmake -S "$SRC" -B "$OUT" \
   -DCMAKE_TOOLCHAIN_FILE="$SRC/toolchains/aarch64-petalinux.cmake" \
@@ -86,11 +96,14 @@ cmake -S "$SRC" -B "$OUT" \
   -DProtobuf_PROTOC_EXECUTABLE="$DEPS/protobuf-30.1-host/bin/protoc" \
   -DCPPZMQ_INCLUDE_DIR="$SRC/third_party/cppzmq" \
   -DZMQ_LIB="$TLIB/libzmq.so" -DI2C_LIB="$TLIB/libi2c.so" \
+  -DDAPHNE_SYSTEMD_INCLUDE_DIR="$SYSTEMD_HEADERS" \
+  -DDAPHNE_SYSTEMD_LIBRARY="$SYSTEMD_LIB/libsystemd.so.0" \
   -DCMAKE_CXX_FLAGS="-I$ABSL -I$PB/third_party/utf8_range" \
-  -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath-link,$TLIB" \
+  -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath-link,$TLIB:$SYSTEMD_LIB:$SYSTEMD_EXTRA_LIB" \
   -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
   -DCMAKE_INSTALL_RPATH=/usr/lib/daphne-server
 
+# Continue only after successful CMake configuration.
 cmake --build "$OUT" --parallel 6
 readelf -h "$OUT/daphneServer" | grep -E 'Class|Machine'
 readelf -d "$OUT/daphneServer" | grep -E 'NEEDED|RUNPATH'
@@ -101,7 +114,14 @@ Expect `ELF64`, `AArch64`, and runtime path `/usr/lib/daphne-server`, without
 workstation paths. `-rpath-link` lets the **linker** find protobuf's transitive
 UTF-8 library; it does not put the build directory into the deployed runtime
 search path. Missing `utf8_range` symbols usually indicate this missing link
-dependency, not a need to change the FPGA firmware.
+dependency, not a need to change the FPGA firmware. The added paths also supply
+systemd's transitive link dependencies in this extracted-dependency layout.
+
+The qualified `702155b` build used systemd 252.39 headers/link library and passed
+native loader/API checks with DAPHNE-015's existing 255.21 library. That exact
+combination is tested; arbitrary distro/SDK combinations are not. The runtime
+archive deliberately excludes `libsystemd`; the image recipe requires its OS
+package. Python-only clients need no systemd headers or library.
 
 Outputs: `daphneServer`, ARM64 test executables, and Python bindings under
 `srcs/protobuf/` in the build directory. ARM64 tests must run on AArch64 or a
@@ -113,6 +133,8 @@ not a hardware test.
 Only the PetaLinux **developer** image includes the native development tools.
 The small runtime image is not a build environment. Check free disk space;
 do not install a compiler into a nearly full production root filesystem.
+The developer environment must also supply the systemd header and link library;
+having only the runtime `libsystemd.so.0` is not sufficient to compile.
 
 From a checkout on an AArch64 developer system:
 
@@ -221,7 +243,7 @@ confirms x2/x1 slopes of 1.934–2.062 on all 40 channels; 36/40 meet the same
 baseline criterion across five points. It requires prior full initialization
 and makes no server, bias or AFE-configuration changes.
 
-Current DAPHNE-015 server is `53b6566`: it additionally fixes
+The earlier `53b6566` server additionally fixed
 [aggregate zero-BIAS writes](DAPHNE-015-aggregate-zero-bias). Every present
 AFE entry applies its BIAS code, including a default/omitted scalar zero;
 no field numbers/types or generator-enable policy changed. The zero-only
