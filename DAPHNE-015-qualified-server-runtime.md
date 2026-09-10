@@ -1,14 +1,17 @@
 # DAPHNE-015: tested server runtime
 
-The board runs server **13bc725** from `DUNE-DAQ/daphne-os`, with the register
-fixes. This is **not a new firmware or OS image**.
+This archived runtime contains server **13bc725** from `DUNE-DAQ/daphne-os`,
+with the register fixes. The board now runs the separately
+[live-qualified host-resource server **3556811**](DAPHNE-015-host-resources).
+Refreshing the complete archive/image pin is pending. Neither application
+update is a new firmware or OS image.
 
 ## Where is the bundle?
 
 On `np04-onl-004`:
 
 ```bash
-cd /nfs/home/marroyav/daphne015-server-runtime-13bc725
+cd "$HOME/daphne015-server-runtime-13bc725"
 sha256sum --check --strict SHA256SUMS
 ```
 
