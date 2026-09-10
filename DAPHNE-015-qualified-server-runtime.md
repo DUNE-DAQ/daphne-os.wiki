@@ -1,7 +1,10 @@
 # DAPHNE-015: tested server runtime
 
-Current board and bundle: **fb82e0a**, with
+ONL bundle: **fb82e0a**, with
 [SC-owned BiasEnable preserved by Configure](DAPHNE-015-AFE-global-and-SC-ownership).
+The board now runs [79f6e5d, live-tested without mezzanines](Mezzanine-status-candidate);
+its matching runtime handoff is pending. The bundle below is unchanged and lacks
+the new mezzanine correction.
 This is a **userspace bundle, not a new OS or firmware image**. No Vivado needed.
 
 ## Find and verify it
@@ -14,7 +17,7 @@ sha256sum --check --strict SHA256SUMS
 ```
 
 Owner-only directory; all **41 payload files** and their hashes were verified
-on ONL. Start with `README.md`. It includes the exact deployed server,
+on ONL. Start with `README.md`. It includes the exact server qualified for this bundle,
 unchanged Hermes/private libraries, matching Python bindings, qualification
 reports, source exports and read-only check helpers.
 

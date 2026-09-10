@@ -1,7 +1,8 @@
-# Mezzanine status: integrated and native-tested, not deployed
+# Mezzanine status: deployed and tested without mezzanines
 
-Candidate **79f6e5d** connects the cache to the server and client. DAPHNE-015 and
-its ONL bundle still run **fb82e0a**. No mezzanines are fitted.
+DAPHNE-015 runs **79f6e5d**, connecting the cache to the server and client.
+The ONL bundle and image pin still contain **fb82e0a**; updating them is next.
+No mezzanines are fitted.
 
 ## What is fixed?
 
@@ -23,19 +24,32 @@ full ARM build, native metadata/help, 140 packaging tests and all 251 workbook
 rows preserved. The CLI used a local test server; GUI methods used recording
 widgets. Actual Qt rendering/event-loop behaviour is not yet tested.
 
-Native fixtures ran from private RAM. Before/after board guards match exactly:
+Native fixtures ran from private RAM. Before/after native board guards match exactly:
 same installed process, firmware/runtime/Hermes, network settings and SC state.
 No service restart, real mezzanine command or firmware load occurred.
+
+Then the exact executable was deployed through guarded server-only maintenance:
+
+- Firmware/runtime/Hermes, CERN settings and SC enable1 stayed unchanged.
+- Before Configure and after regression: 24 read-only exchanges each, all five
+  blocks correctly unavailable, actual CLI exit 2. No fabricated zero readings.
+- Initial/final full Configure checks: 158 exchanges each, both AFE orders,
+  alignment and all 40 spybuffer channels. BIAS/BIASCTRL0; enable1 preserved.
+- Bookkeeping, 80 raw ADC samples, temperatures, SFP, regulators, identity and
+  health checks pass. Health still has one timing FAIL and three UNKNOWNs.
+
+The first live verifier mistook its own active status read for a busy-board
+conflict. Corrected to check the exact request IDs; six fault tests pass.
+No server fix or deployment retry was needed. Evidence is sealed in 83 files.
 
 Small commits: `6514092` driver, `97831dc` server/protocol, `79f6e5d` client.
 
 ## Next
 
-Qualify live no-mezzanine replies and the full SC-preserving server-only
-regression, then update the runtime/ONL bundle. Physical readback, metrology and
+Update the exact runtime/ONL bundle and image pin. Physical readback, metrology and
 protection tests require populated hardware. These remain open.
 
-After a qualified deployment, with matching bindings and an approved forward:
+With matching 79f6e5d bindings and an approved forward:
 
 ```bash
 DAPHNE_BUILD_DIR="$BUILD_DIR" python daphne-server/client/hdmezz_control_v2.py \

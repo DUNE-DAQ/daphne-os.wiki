@@ -1,7 +1,9 @@
 # Mezzanine calibration: actual versus requested
 
-**Candidate de420e0: native-tested, not deployed.** DAPHNE-015 and the ONL bundle
-remain fb82e0a. There are no mezzanines on this board.
+This is the historical native qualification of **de420e0**, not deployed
+standalone. The correction is now included in
+[deployed 79f6e5d](Mezzanine-status-candidate), with live no-mezzanine checks
+passing. The ONL bundle/image pin still contain fb82e0a. No mezzanines are fitted.
 
 ## The bug
 
@@ -18,7 +20,7 @@ Requested codes remain available in separate fields. Legacy `3V3` means **CE**.
   or a fresh proof that protection settings are valid.
 - Monotonic acquisition times are not UTC or simultaneous conversion timestamps.
 
-Disabled or missing hardware gives unavailable, not a successful zero value.
+Disabled or missing drivers give unavailable, not a successful zero value.
 Actual zero is valid when acquired successfully. Old-server responses lack this
 provenance and the new client labels them `legacy-unqualified`.
 
@@ -47,7 +49,8 @@ Native executable SHA-256:
 
 The subsequent [integrated status candidate 79f6e5d](Mezzanine-status-candidate)
 now handles coherent quality/time, failures and alert history, with native tests
-passed. Live candidate RPC/regression and deployment remain pending. The native
+passed. It is deployed and live no-mezzanine/full regression passes; its runtime
+handoff remains pending. The native
 proof above remains specific to **de420e0**. Physical readback and metrology need
 populated hardware.
 

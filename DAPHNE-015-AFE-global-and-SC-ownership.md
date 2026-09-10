@@ -15,6 +15,10 @@ or new interlock was introduced.
 
 ## What the server now reports
 
+The correction below was qualified and bundled as fb82e0a. It is retained in
+[currently deployed 79f6e5d](Mezzanine-status-candidate), with preservation tests
+repeated successfully. Its matching ONL handoff is pending.
+
 **Deployed and verified:** server `fb82e0a` removes the unconditional
 `setBiasEnable(true)` from aggregate Configure and adds client checks.
 DAQ keeps the numerical
@@ -46,6 +50,10 @@ or a new health verdict. Only the unwanted implicit Configure enable write was
 removed; the explicit low-level enable command remains available.
 
 ## Check it on ONL
+
+The pinned command below reproduces the **fb82e0a** qualification. It correctly
+rejects the now-installed 79f6e5d build. Use matching new source/bindings once
+the new ONL handoff is published; do not bypass the revision check.
 
 Use the matching fb82e0a source/bindings. Five exported clients passed from ONL:
 18 read-only exchanges with before/after bookkeeping guards. The previous
