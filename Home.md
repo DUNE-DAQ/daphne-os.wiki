@@ -2,6 +2,7 @@ Welcome to the daphne-os wiki!
 
 - [Building daphne-server and its clients](Building-daphne-server-and-clients)
 - [DAPHNE-015: live host-resource telemetry](DAPHNE-015-host-resources)
+- [DAPHNE-015: management Ethernet telemetry, native-tested candidate](DAPHNE-015-management-link-telemetry)
 - [DAPHNE-015: tested server runtime and ONL handoff](DAPHNE-015-qualified-server-runtime)
 - [DAPHNE-015: onboard regulator telemetry](DAPHNE-015-onboard-regulators)
 - [DAPHNE-015: FPGA health evidence and remaining gaps](DAPHNE-015-FPGA-health)
