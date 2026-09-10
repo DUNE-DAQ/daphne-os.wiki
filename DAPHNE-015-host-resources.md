@@ -41,8 +41,8 @@ python scripts/verify_server_v05.py \
 This checks the new fields; it does not configure, align or restart the board.
 The flag must fail against the older server, not accept missing fields as PASS.
 
-The [ONL runtime archive](DAPHNE-015-qualified-server-runtime) still contains
-**13bc725**, not this update. New complete-runtime packaging/image pinning,
+The [ONL runtime archive and image pin](DAPHNE-015-qualified-server-runtime)
+now also use **3556811**, with native complete-archive and staging checks passing.
 ABI 2.1 firmware, full-stream hardware and full-image qualification remain pending.
 Detailed evidence and hashes are in `docs/host-resource-verification.md`,
 OS commit **57a62c3** (local development branch; not yet pushed).
