@@ -1,6 +1,11 @@
 # DAPHNE-015: tested server runtime
 
-The board, complete runtime archive and image pin now use server **4e74f10**
+**Current board: fb82e0a.** The [SC-enable correction is deployed and live-tested](DAPHNE-015-AFE-global-and-SC-ownership)
+without a firmware reload. Its new bundle/image pin/ONL handoff are pending.
+The **prior 4e74f10 bundle below does not include that correction**; its
+version-pinned client commands may reject the newer board as intended.
+
+The prior complete runtime archive and image pin use server **4e74f10**
 from `DUNE-DAQ/daphne-os`. It adds [AFE reset health while preserving SC bias authority](DAPHNE-015-AFE-global-and-SC-ownership),
 retains [kernel and OS metadata reporting](DAPHNE-015-kernel-and-OS-metadata)
 and retains [host clock and time-service reporting](DAPHNE-015-host-clock-and-timesync).
