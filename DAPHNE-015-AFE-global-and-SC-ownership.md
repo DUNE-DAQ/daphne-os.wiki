@@ -15,7 +15,8 @@ energization, shutdown, interlock or SC policy.
 
 ## What the server now reports
 
-Server **78504f1** adds read-only `SystemStatusSnapshot.afe_global`:
+Server **4e74f10** retains the read-only `SystemStatusSnapshot.afe_global`
+introduced in 78504f1:
 
 - Raw POWERSTATE, reset and three grouped SPI busy flags: `0x80000000`.
 - Bias-enable bit: `0x9400000C`, bit 0.
@@ -28,15 +29,15 @@ or a new health verdict. Ordinary Configure/write policy is unchanged.
 ## Check it on ONL
 
 ```bash
-cd "$HOME/daphne015-server-runtime-78504f1"
+cd "$HOME/daphne015-server-runtime-4e74f10"
 sha256sum --check --strict SHA256SUMS
 source_inspect_dir=$(mktemp -d)
-tar -xzf daphne-server-source-78504f1.tar.gz -C "$source_inspect_dir"
+tar -xzf daphne-server-source-4e74f10.tar.gz -C "$source_inspect_dir"
 PYTHONDONTWRITEBYTECODE=1 python3.9 \
   "$source_inspect_dir/daphne-server/scripts/verify_afe_global.py" \
   --endpoint tcp://NP04-DAPHNE-015.CERN.CH:40001 --proto-dir "$PWD" \
   --server-source "$source_inspect_dir/daphne-server" \
-  --expected-server-commit 78504f11dec0ebc5971bd0bbc9ba8b3f76ca89cd \
+  --expected-server-commit 4e74f1071d09e16a15db597204c22debead2592c \
   --expected-build-id 0x3f17f1b --expected-abi 0x20000 --mode self-trigger
 ```
 
@@ -45,30 +46,43 @@ required, not default 3.6. No packages or Vivado need installing.
 
 ## Evidence and limits
 
-33 host and 33 actual ARM suites, 203 Python tests per binding, native probes
+33 host and 33 actual ARM suites, 208 Python tests per binding, native probes
 and deployed AFE/full zero-BIAS regressions pass. Global/bias words were
 **0x2 / 0x1**: reset clear, all busy flags clear. All five AFEs aligned and all
 40 spybuffer channels were captured after full Configure. CERN configuration
 and the final FE hash were preserved.
 
 Physical transitions, full-stream and newer routed firmware remain unqualified.
-Health is still **11 PASS / 1 external-timing FAIL / 3 UNKNOWN**; reading a bit
+Health is **12 PASS / 1 external-timing FAIL / 3 UNKNOWN**; reading a bit
 successfully does not make the board healthy. Do not toggle SC-owned equipment
 state just to obtain a passing diagnostic.
 
-## Reset-health follow-up — not deployed
+## Reset-health follow-up — deployed and tested
 
-Candidate **4e74f10** adds `afe_reset_released` to the health checklist: a fresh,
+Server **4e74f10** adds `afe_reset_released` to the health checklist: a fresh,
 qualified asserted-reset sample fails; missing/stale/inconsistent evidence is
 UNKNOWN. Bias/power decisions remain SC-owned; instantaneous SPI busy is not
 treated as a fault. No automatic hardware action was added.
 
-33 clean host and 33 actual ARM suites, 208 Python tests per binding and two
-independently checked native probes pass. The probes observed reset released;
-no physical reset was stimulated. Service/boot/protected settings and the valid
-FE configuration remained unchanged. Candidate deployment/full RPC regression
-and packaging are still pending. The installed server and ONL bundle above
-remain **78504f1** with 15 checks; do not mix its client with the new 16-check verifier.
+Native probes and the full live RPC regression confirm reset released. Normal
+Configure issued its existing AFE reset pulse; no held-reset fault was injected
+and no physical pin was measured. The maintenance restart reloaded the same FPGA.
+Full Configure restored the original FE hash; boot and protected settings were
+preserved. Runtime/native loader, image pin and 140 packaging/audit tests pass.
+Use the matching 16-check client; the old 78504f1 health client expects 15.
+
+Using the source extracted above:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3.9 \
+  "$source_inspect_dir/daphne-server/scripts/verify_fpga_health.py" \
+  --endpoint tcp://NP04-DAPHNE-015.CERN.CH:40001 --proto-dir "$PWD" \
+  --expected-build-id 0x3f17f1b --expected-abi 0x20000 \
+  --mode self-trigger --require-bench-profile
+```
+
+Four read-only RPCs. This client requests private identity details for comparison
+but exports only public results. It does not configure or reset equipment.
 
 [Runtime, sources and verification](DAPHNE-015-qualified-server-runtime) ·
 [Build the server and clients](Building-daphne-server-and-clients).

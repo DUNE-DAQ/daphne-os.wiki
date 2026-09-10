@@ -1,19 +1,24 @@
 # FPGA health: what is actually checked
 
-Deployed server **`8a53161`**, client **`1431858`**; unchanged self-trigger
+Deployed server and matching client **`4e74f10`**; unchanged self-trigger
 firmware **`0x03F17F1B`**. No new OS/firmware flash or Vivado installation needed.
 
-`ReadSystemStatus` now reports a 15-item checklist. The current bench gives:
+`ReadSystemStatus` reports a 16-item checklist. The current bench gives:
 
 | Result | Meaning |
 | --- | --- |
-| 11 pass | Configuration/startup, image identity, clock locks, released timing resets, FE configuration, PL temperature and management observations |
+| 12 pass | Configuration/startup, image identity, clock locks, released timing/AFE resets, FE configuration, PL temperature and management observations |
 | External timing: not ready | Expected: the board uses the local clock |
 | Three unknown | Live timestamp progress, Hermes data-path operation and external reset/reload epoch |
 
 Overall **NOT_READY** means "not ready for externally timed acquisition," not
 "the board is broken." Unknown values never become passing zeros. This is
 monitoring, not an interlock, production run permit or automatic recovery.
+
+The added `afe_reset_released` check uses fresh admitted FPGA readback. Asserted
+reset fails; missing/stale/inconsistent evidence is UNKNOWN. It does not infer
+physical pin state or reset history. SC still owns bias requests; neither power
+nor bias enable becomes a health decision, and instantaneous SPI busy is not a fault.
 
 Linux's manager `state=operating` is cached programming bookkeeping. The empty
 manager `status` does not mean no errors. We instead read the separate platform
@@ -30,33 +35,27 @@ These checks cannot detect every external reset or lock out concurrent reloads:
 
 ## Use the saved bundle
 
-On ONL, in the login home: **`daphne015-fpga-health-8a53161.tgz`** (mode 0600).
-Archive SHA-256:
-`799e6fea2b9a92b647b1e3c6a97691ac8477f397c1738bd5d8b50dcb5be0a9b5`.
+On ONL, use the current owner-only runtime handoff:
 
 ```bash
-cd "$HOME"
-sha256sum daphne015-fpga-health-8a53161.tgz
-work=$(mktemp -d ./daphne-fpga-health.XXXXXXXX)
-tar -xzf daphne015-fpga-health-8a53161.tgz -C "$work"
-cd "$work/fpga-health-bundle"
-sha256sum -c SHA256SUMS
-tar -xzf source-376d116.tar.gz
+cd "$HOME/daphne015-server-runtime-4e74f10"
+sha256sum --check --strict SHA256SUMS
+source_inspect_dir=$(mktemp -d)
+tar -xzf daphne-server-source-4e74f10.tar.gz -C "$source_inspect_dir"
 ```
 
-The server is already installed. Read `README.md` and
-`docs/server-fpga-health.md`; `operations/` preserves guarded deployment commands,
-not a script to rerun blindly. Existing private identity/population files stay
-in place. The archive contains ARM64 binaries, matching Python protobufs,
-committed source and qualification evidence.
+The server is already installed. Read `README.md`; do not overwrite a running
+executable. Private identity/population settings stay in place. The handoff
+contains exact ARM64 runtime bytes, matching bindings, privacy-filtered sources
+and qualification evidence. Older 15-check clients are not interchangeable.
 
-Using the Python environment from the [build guide](Building-daphne-server-and-clients)
-and an approved SSH forward:
+Using ONL's existing Python 3.9 environment:
 
 ```bash
-python daphne-server/scripts/verify_fpga_health.py \
-  --endpoint tcp://127.0.0.1:44015 --proto-dir proto \
-  --expected-build-id 0x03F17F1B --mode self-trigger \
+PYTHONDONTWRITEBYTECODE=1 python3.9 \
+  "$source_inspect_dir/daphne-server/scripts/verify_fpga_health.py" \
+  --endpoint tcp://NP04-DAPHNE-015.CERN.CH:40001 --proto-dir "$PWD" \
+  --expected-build-id 0x03F17F1B --expected-abi 0x20000 --mode self-trigger \
   --require-bench-profile
 ```
 
@@ -66,7 +65,7 @@ The detail flag is not authentication; use the approved control connection.
 
 ## Verification and next work
 
-Passed: **21 native + 21 on-board C++ suites, 87 Python tests**; health RPCs;
+Passed: **33 host + 33 on-board C++ suites, 208 Python tests per binding**; health RPCs;
 153 aggregate exchanges with both AFE orders/all 40 waveforms; 93 ADC exchanges
 (80 conversions); SFP, private-identity and telemetry regressions. Final FE
 evidence is valid, BIAS/BIASCTRL remain zero, approved MAC/IP files and live
@@ -74,8 +73,12 @@ management identity match, and ADC/SFP selectors are restored. Existing SFP
 warnings remain visible. No live fault injection or full-stream board
 qualification is claimed.
 
-The firmware still needs a coherent cross-clock live timestamp export and
-meaningful data-path/error/reset evidence. The existing timestamp transfer
-already has a clock-domain warning in `endpoint.vhd`; merely exposing it is
-insufficient. The OS TODO records the required tests. No synthesis was launched:
-the configured Cooper SSH route currently times out.
+ABI 2.1 coherent timestamp and ABI 2.2 parser-history exports are source-tested,
+but actual synthesis/routing and new-firmware/full-stream hardware qualification
+remain pending. Installed ABI 2.0 cannot supply those observations. Acquisition
+timestamp crossing, Hermes delivery and reset-epoch evidence remain separate gaps.
+The last recorded Cooper probe timed out; no qualified synthesis result is claimed.
+
+[Current runtime and provenance](DAPHNE-015-qualified-server-runtime) ·
+[AFE readback and SC ownership](DAPHNE-015-AFE-global-and-SC-ownership) ·
+[Server/client builds](Building-daphne-server-and-clients).
