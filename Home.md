@@ -1,6 +1,7 @@
 Welcome to the daphne-os wiki!
 
 - [Building daphne-server and its clients](Building-daphne-server-and-clients)
+- [DAPHNE-015: assigned identity versus live register/network readback](DAPHNE-015-identity-register-reporting)
 - [DAPHNE-015: identifying the correct CERN configuration](DAPHNE-015-identity-configuration-source)
 - [DAPHNE-015: SFP inventory and diagnostics](DAPHNE-015-SFP-diagnostics)
 - [DAPHNE-015: CRC-checked 40-channel ADS1261 raw readout](DAPHNE-015-ADS1261-raw-readout)

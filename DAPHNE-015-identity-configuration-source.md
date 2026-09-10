@@ -12,8 +12,9 @@ chosen DAPHNE-015 target. Private network values are not shown here.
 
 ## Review commands, without configuring hardware
 
-Extractor commit **`30e8708`**. This creates a private review JSON, **not a
-deployable configuration**; server-protocol integration remains pending.
+Extractor commit **`30e8708`**. This creates a private review JSON, not a
+deployable configuration. The follow-up [private artifact and server reporting](DAPHNE-015-identity-register-reporting)
+are now deployed and tested.
 Use ONL's installed `python3.9`, not its default Python 3.6:
 
 ```bash
