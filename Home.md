@@ -1,6 +1,7 @@
 Welcome to the daphne-os wiki!
 
 - [Building daphne-server and its clients](Building-daphne-server-and-clients)
+- [DAPHNE-015: BiasEnable ownership and fresh AFE register readback](DAPHNE-015-AFE-global-and-SC-ownership)
 - [DAPHNE-015: kernel and OS metadata](DAPHNE-015-kernel-and-OS-metadata)
 - [DAPHNE-015: host clock and time-service reporting](DAPHNE-015-host-clock-and-timesync)
 - [DAPHNE-015: live host-resource telemetry](DAPHNE-015-host-resources)
