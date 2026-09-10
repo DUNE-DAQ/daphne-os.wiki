@@ -56,5 +56,19 @@ Health is still **11 PASS / 1 external-timing FAIL / 3 UNKNOWN**; reading a bit
 successfully does not make the board healthy. Do not toggle SC-owned equipment
 state just to obtain a passing diagnostic.
 
+## Reset-health follow-up — not deployed
+
+Candidate **4e74f10** adds `afe_reset_released` to the health checklist: a fresh,
+qualified asserted-reset sample fails; missing/stale/inconsistent evidence is
+UNKNOWN. Bias/power decisions remain SC-owned; instantaneous SPI busy is not
+treated as a fault. No automatic hardware action was added.
+
+33 clean host and 33 actual ARM suites, 208 Python tests per binding and two
+independently checked native probes pass. The probes observed reset released;
+no physical reset was stimulated. Service/boot/protected settings and the valid
+FE configuration remained unchanged. Candidate deployment/full RPC regression
+and packaging are still pending. The installed server and ONL bundle above
+remain **78504f1** with 15 checks; do not mix its client with the new 16-check verifier.
+
 [Runtime, sources and verification](DAPHNE-015-qualified-server-runtime) ·
 [Build the server and clients](Building-daphne-server-and-clients).
