@@ -117,7 +117,7 @@ search path. Missing `utf8_range` symbols usually indicate this missing link
 dependency, not a need to change the FPGA firmware. The added paths also supply
 systemd's transitive link dependencies in this extracted-dependency layout.
 
-The qualified `78504f1` build used systemd 252.39 headers/link library and passed
+The qualified `4e74f10` build used systemd 252.39 headers/link library and passed
 native loader/API checks with DAPHNE-015's existing 255.21 library. That exact
 combination is tested; arbitrary distro/SDK combinations are not. The runtime
 archive deliberately excludes `libsystemd`; the image recipe requires its OS
