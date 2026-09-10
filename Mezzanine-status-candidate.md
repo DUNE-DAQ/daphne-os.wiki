@@ -1,7 +1,9 @@
 # Mezzanine status: deployed and tested without mezzanines
 
-DAPHNE-015 runs **79f6e5d**, connecting the cache to the server and client.
-The matching **46-file ONL bundle** and image pin **cb8958c** are verified.
+DAPHNE-015 now runs **a23e5a9**, retaining this correction and adding fan
+register reporting. See the [v0.6 checkpoint](DAPHNE-015-v0.6-register-checkpoint).
+The historical **79f6e5d**, its **46-file ONL bundle** and image pin **cb8958c**
+were verified; the qualification below remains scoped to that step.
 No mezzanines are fitted.
 
 ## What is fixed?

@@ -1,6 +1,8 @@
 # DAPHNE-015: tested server runtime
 
-Board and bundle: **79f6e5d**; image pin **cb8958c**.
+Current board/runtime: **a23e5a9**, image pin **b2fbd0d**. See the
+[v0.6 checkpoint and current ONL bundle](DAPHNE-015-v0.6-register-checkpoint).
+The **79f6e5d / cb8958c** handoff below is retained historical evidence.
 [Mezzanine correction and live tests](Mezzanine-status-candidate).
 This is a userspace bundle, **not an OS/firmware image. No Vivado needed.**
 

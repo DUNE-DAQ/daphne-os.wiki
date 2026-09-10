@@ -1,5 +1,6 @@
 Welcome to the daphne-os wiki!
 
+- [DAPHNE-015: deployed v0.6 checkpoint, workbook and remaining work](DAPHNE-015-v0.6-register-checkpoint)
 - [Building daphne-server and its clients](Building-daphne-server-and-clients)
 - [Mezzanine status: deployed, live-tested without mezzanines; ONL bundle verified](Mezzanine-status-candidate)
 - [Mezzanine monitoring cache: historical driver step](Mezzanine-monitoring-cache-driver)
