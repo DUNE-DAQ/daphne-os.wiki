@@ -1,7 +1,7 @@
 # DAPHNE-015: management Ethernet telemetry
 
-**Native-tested, not yet deployed in the server.** Current runtime stays
-`3f636f4`; new source is `bffea24` on `fix/server-v05-register-coverage`.
+**Deployed and live-tested:** server `bffea24` on
+`fix/server-v05-register-coverage`. Firmware stays `3f17f1b`, ABI 2.0.
 
 Workbook I071–I084: carrier, operational state, speed, duplex, MTU, RX/TX
 bytes/packets/errors/drops and carrier-change count. These describe the
@@ -12,10 +12,19 @@ The new checklist requires measured carrier-up plus operational-up. It still
 does not promise remote reachability or data delivery.
 
 Verified: **27 host + 27 native ARM C++ suites**, **144 Python tests** with both
-bindings, and two native board acquisitions of all 14 fields. Board readings:
+bindings, two standalone native acquisitions and live RPC of all 14 fields. Board readings:
 **1 Gb/s, full duplex, MTU 1500**, carrier present. Network/private-file hashes,
-running executables, boot and service instances/restarts remained unchanged.
-No service restart, firmware reload or network-setting write occurred.
+running executables, boot and service instances/restarts remained unchanged
+during standalone qualification. Deployment subsequently replaced only the
+stopped server binary; the normal restart reloaded the same firmware.
+No network-setting write occurred.
+
+Full zero-BIAS configuration/bookkeeping, both AFE orders, five-AFE alignment,
+all 40 spybuffer channels and six telemetry suites pass. The first post-reload,
+pre-FE policy guard failed; full zero-BIAS Configure restored the expected policy
+and the unchanged guard passed. Final BIAS/BIASCTRL are zero, generator enable 1,
+current selectors 0/0. Zero automatic restarts during qualification.
+Health remains **11 PASS / 1 external-timing FAIL / 3 UNKNOWN**, not overall OK.
 
 Read-only standalone check, with the matching probe binary:
 
@@ -28,13 +37,17 @@ It checks the existing private management baseline and prints **link-only
 protobuf hex in JSON**, not MAC/IP values. The native test directory is retained
 at `/tmp/daphne-link-native.XX9k4SmX` on the board; it is not a deploy bundle.
 
-After the new server is deployed, add `--require-link-status` to the existing
+For this deployed server, add `--require-link-status` to the existing
 `verify_board_identity.py` command. Updated health verification likewise needs
 the new server; neither should be treated as an old-runtime regression client.
 
-Next: clean runtime packaging, guarded deployment and full zero-BIAS regression,
-then update the ONL handoff/image pin. No firmware rebuild is needed for these
-Linux fields. The separate timing-diagnostics firmware still awaits Cooper.
+The complete runtime passes native packaged-library loader/CLI smoke, actual
+staging and **124 packaging tests**. Image pin and owner-only ONL handoff are
+updated: `$HOME/daphne015-server-runtime-bffea24`. Run its
+`sha256sum --check --strict SHA256SUMS`; read `README.md` before reuse.
+See [runtime contents and limitations](DAPHNE-015-qualified-server-runtime).
+No firmware rebuild was needed for these Linux fields. Separate timing/parser
+firmware still needs Cooper synthesis/routing and live qualification.
 
 Detailed report in the working checkout: `docs/management-link-verification.md`.
 See [building the server and clients](Building-daphne-server-and-clients).
