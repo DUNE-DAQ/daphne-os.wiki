@@ -3,6 +3,9 @@
 The short version: **build the server for ARM64; run the client on your control
 computer.** ONL can relay the files. Neither needs Vivado Lab for this work.
 
+For the current tested binary, source snapshot and ONL handoff, see
+[DAPHNE-015 qualified runtime](DAPHNE-015-qualified-server-runtime).
+
 | Component | Runs on | What you build |
 | --- | --- | --- |
 | `daphneServer` | Kria, Linux AArch64 | C++ executable + compatible ARM64 libraries |
