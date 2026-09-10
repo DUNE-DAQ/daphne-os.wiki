@@ -15,6 +15,21 @@ energization, shutdown, interlock or SC policy.
 
 ## What the server now reports
 
+**Pending correction, not deployed:** installed `4e74f10` still calls
+`setBiasEnable(true)` during aggregate Configure. Commit `bd47682` removes that
+side effect; candidate `fb82e0a` adds client checks. DAQ keeps the numerical
+BIASCTRL target but leaves enable alone. SC's dedicated request/authorization
+contract remains pending; the existing explicit write command is unchanged.
+
+The candidate passes 33 host/33 actual ARM suites and 216 Python tests per
+binding. Both unchanged enable states and rejection of changed/stale/missing
+samples are tested synthetically. No bias command or service restart was sent.
+Live preservation, runtime packaging and the ONL update are still pending.
+The command fingerprint becomes v2 (`bias_enable_command=none`), so the next
+successful Configure will have a different hash. Avoid a firmware reload when
+preserving SC state: the FPGA reset clears enable, and Configure must not restore
+it automatically.
+
 Server **4e74f10** retains the read-only `SystemStatusSnapshot.afe_global`
 introduced in 78504f1:
 
