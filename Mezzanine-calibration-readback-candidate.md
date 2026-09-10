@@ -45,14 +45,11 @@ Native executable SHA-256:
 
 ## Still to do
 
-The subsequent [cache driver step, 6514092](Mezzanine-monitoring-cache-driver)
-is host-tested and cross-built, not yet wired to status RPCs or deployed. The
-native proof above remains specific to **de420e0**.
-
-Replace the independent measurement caches with coherent quality/timed samples;
-handle failure, staleness and configuration validity without losing alerts or
-changing the existing protective behavior. Then qualify and deploy the combined
-candidate. Physical readback and metrology need populated hardware.
+The subsequent [integrated status candidate 79f6e5d](Mezzanine-status-candidate)
+now handles coherent quality/time, failures and alert history, with native tests
+passed. Live candidate RPC/regression and deployment remain pending. The native
+proof above remains specific to **de420e0**. Physical readback and metrology need
+populated hardware.
 
 [Currently deployed runtime](DAPHNE-015-qualified-server-runtime) ·
 [Build server and clients](Building-daphne-server-and-clients).

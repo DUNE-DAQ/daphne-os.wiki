@@ -1,5 +1,8 @@
 # Mezzanine monitoring: driver step, not deployed
 
+Historical driver-step evidence below. The subsequent [integrated candidate
+79f6e5d](Mezzanine-status-candidate) now passes native Kria tests, but is not deployed.
+
 Commit **6514092** adds a single per-block cache. A failed or stale acquisition
 cannot look like a valid old voltage/current reading. Control attempts invalidate
 it before hardware changes; bad calibration/settings prevent scaled data being
@@ -15,9 +18,9 @@ generated binding set, full AArch64 cross-build and 140 packaging tests. Failure
 short reads, stale/bad times, wrong settings, failed protective writes and
 concurrency are tested with a fake bus. **Not yet run on the Kria.**
 
-**Still missing:** connect the background monitor, status RPC and client to the
-cache; then qualify the combined candidate before deployment. The current
-endpoint still uses the old independent fields. No mezzanines are fitted, so
+**Follow-up:** server 97831dc and client 79f6e5d connect the cache and pass combined
+native tests. Live candidate RPC/regression and deployment are still pending.
+The deployed endpoint still uses the old fields. No mezzanines are fitted, so
 physical measurements/protection are not qualified by these tests.
 
 DAPHNE-015, the image pin and ONL bundle remain **fb82e0a**. No board changes.
