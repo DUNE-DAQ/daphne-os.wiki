@@ -26,7 +26,8 @@ preserved through server-only deployment, both Configure orders and all 40
 spybuffer channels; unchanged0 and failure cases remain synthetic-only.
 Firmware, runtime, Hermes, boot and CERN settings were unchanged. BIAS/BIASCTRL
 stayed zero; normal AFE reset pulses remain. Health is still 12 PASS/1 external
-timing FAIL/3 UNKNOWN. New runtime packaging/image pin/ONL handoff remain pending.
+timing FAIL/3 UNKNOWN. Exact runtime/native loader, image pin 1039f46, all 140
+packaging tests and the 41-file ONL handoff are verified.
 The command fingerprint is now v2 (`bias_enable_command=none`), so its hash
 changed as expected. Avoid a firmware reload when
 preserving SC state: the FPGA reset clears enable, and Configure must not restore
@@ -46,15 +47,15 @@ removed; the explicit low-level enable command remains available.
 
 ## Check it on ONL
 
-The read-only AFE/health clients and schemas are unchanged. These compatible
-clients from the prior bundle were tested against fb82e0a; the runtime binary
-inside that old bundle does **not** include the ownership correction.
+Use the matching fb82e0a source/bindings. Five exported clients passed from ONL:
+18 read-only exchanges with before/after bookkeeping guards. The previous
+4e74f10 bundle is unchanged and does not contain the ownership correction.
 
 ```bash
-cd "$HOME/daphne015-server-runtime-4e74f10"
+cd "$HOME/daphne015-server-runtime-fb82e0a"
 sha256sum --check --strict SHA256SUMS
 source_inspect_dir=$(mktemp -d)
-tar -xzf daphne-server-source-4e74f10.tar.gz -C "$source_inspect_dir"
+tar -xzf daphne-server-source-fb82e0a.tar.gz -C "$source_inspect_dir"
 PYTHONDONTWRITEBYTECODE=1 python3.9 \
   "$source_inspect_dir/daphne-server/scripts/verify_afe_global.py" \
   --endpoint tcp://NP04-DAPHNE-015.CERN.CH:40001 --proto-dir "$PWD" \
@@ -79,7 +80,7 @@ Health is **12 PASS / 1 external-timing FAIL / 3 UNKNOWN**; reading a bit
 successfully does not make the board healthy. Do not toggle SC-owned equipment
 state just to obtain a passing diagnostic.
 
-## Reset-health follow-up — deployed and tested
+## Previous reset-health follow-up — 4e74f10
 
 Server **4e74f10** adds `afe_reset_released` to the health checklist: a fresh,
 qualified asserted-reset sample fails; missing/stale/inconsistent evidence is
@@ -118,7 +119,8 @@ not an application restart API. See the
 
 Eight deployment snapshots and the live regressions confirmed enable1; they do
 not measure short electrical glitches. Bookkeeping recorded 32 observations
-during Configure (288.4 ms maximum). Packaging this exact server is next.
+during Configure (288.4 ms maximum). The exact server is now packaged and
+verified on ONL; packaging/client checks made no board configuration writes.
 
 [Runtime, sources and verification](DAPHNE-015-qualified-server-runtime) ·
 [Build the server and clients](Building-daphne-server-and-clients).
