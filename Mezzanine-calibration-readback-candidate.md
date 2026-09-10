@@ -45,6 +45,10 @@ Native executable SHA-256:
 
 ## Still to do
 
+The subsequent [cache driver step, 6514092](Mezzanine-monitoring-cache-driver)
+is host-tested and cross-built, not yet wired to status RPCs or deployed. The
+native proof above remains specific to **de420e0**.
+
 Replace the independent measurement caches with coherent quality/timed samples;
 handle failure, staleness and configuration validity without losing alerts or
 changing the existing protective behavior. Then qualify and deploy the combined
