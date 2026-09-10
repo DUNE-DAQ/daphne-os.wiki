@@ -1,6 +1,7 @@
 Welcome to the daphne-os wiki!
 
 - [Building daphne-server and its clients](Building-daphne-server-and-clients)
+- [DAPHNE-015: onboard regulator telemetry](DAPHNE-015-onboard-regulators)
 - [DAPHNE-015: FPGA health evidence and remaining gaps](DAPHNE-015-FPGA-health)
 - [DAPHNE-015: assigned identity versus live register/network readback](DAPHNE-015-identity-register-reporting)
 - [DAPHNE-015: identifying the correct CERN configuration](DAPHNE-015-identity-configuration-source)
