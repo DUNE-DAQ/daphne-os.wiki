@@ -1,5 +1,9 @@
 # DAPHNE-015: management Ethernet telemetry
 
+Current server **eecff61** retains this feature; see the
+[current runtime and handoff](DAPHNE-015-qualified-server-runtime).
+The bffea24 record below describes its original qualification.
+
 **Deployed and live-tested:** server `bffea24` on
 `fix/server-v05-register-coverage`. Firmware stays `3f17f1b`, ABI 2.0.
 
