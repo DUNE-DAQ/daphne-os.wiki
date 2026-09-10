@@ -1,6 +1,6 @@
 # DAPHNE-015: identify the server and its schema
 
-Current server **702155b** retains this feature; see the
+Current server **75972de** retains this feature; see the
 [current runtime and handoff](DAPHNE-015-qualified-server-runtime).
 The eecff61 record below describes its original qualification.
 Firmware remains 3f17f1b, ABI 2.0.
@@ -25,7 +25,7 @@ python3.9 daphne-server/scripts/verify_server_build.py \
   --endpoint tcp://127.0.0.1:44015 \
   --proto-dir /path/to/matching/protobuf \
   --server-source /path/to/pinned/daphne-server \
-  --expected-server-commit 702155b8068823118fd7dbecd2f4a982ec031785
+  --expected-server-commit 75972de44150fb164886522ea79592a2cc638a1e
 ```
 
 Default: two software-only reads, exact source/schema checks and an advancing

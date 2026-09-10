@@ -1,6 +1,6 @@
 # DAPHNE-015: clock and time-service reporting
 
-Server **702155b** is deployed and tested. Firmware stays **3f17f1b / ABI 2.0**.
+Server **75972de** is deployed and tested. Firmware stays **3f17f1b / ABI 2.0**.
 
 ## What does it tell us?
 
@@ -32,7 +32,7 @@ python3.9 "$SERVER_SOURCE/scripts/verify_host_clock.py" \
   --endpoint tcp://127.0.0.1:44015 \
   --proto-dir "$MATCHING_PROTO_DIR" \
   --server-source "$SERVER_SOURCE" \
-  --expected-server-commit 702155b8068823118fd7dbecd2f4a982ec031785 \
+  --expected-server-commit 75972de44150fb164886522ea79592a2cc638a1e \
   --require-timesync-service
 ```
 
@@ -42,9 +42,9 @@ Omit the last flag to accept correctly reported service unavailability.
 
 ## What passed?
 
-31 host and 31 actual ARM suites, 185 Python tests per binding, live clock and
+32 host and 32 actual ARM suites, 197 Python tests per binding, live clock and
 default/opt-in/default privacy checks, busy bookkeeping and the full zero-BIAS/
-five-AFE/all-40-channel regression. The complete runtime's loader and 127
+five-AFE/all-40-channel regression. The complete runtime's loader and 128
 packaging tests also pass. MAC/IP and NTP configuration are unchanged.
 
 The server uses the existing OS `libsystemd`; it is not bundled or replaced.

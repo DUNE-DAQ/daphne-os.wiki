@@ -1,6 +1,6 @@
 # DAPHNE-015: management Ethernet telemetry
 
-Current server **702155b** retains this feature; see the
+Current server **75972de** retains this feature; see the
 [current runtime and handoff](DAPHNE-015-qualified-server-runtime).
 The bffea24 record below describes its original qualification.
 

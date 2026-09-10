@@ -1,7 +1,8 @@
 # DAPHNE-015: tested server runtime
 
-The board, complete runtime archive and image pin now use server **702155b**
-from `DUNE-DAQ/daphne-os`. It adds [host clock and time-service reporting](DAPHNE-015-host-clock-and-timesync).
+The board, complete runtime archive and image pin now use server **75972de**
+from `DUNE-DAQ/daphne-os`. It adds [kernel and OS metadata reporting](DAPHNE-015-kernel-and-OS-metadata)
+and retains [host clock and time-service reporting](DAPHNE-015-host-clock-and-timesync).
 Existing register/telemetry, compiled source/schema identity, independent
 bookkeeping and management-link fixes are retained.
 Typed parser-error history remains ready for future ABI 2.2 firmware.
@@ -12,26 +13,25 @@ This is a userspace bundle, **not a new firmware or OS image**.
 On `np04-onl-004`:
 
 ```bash
-cd "$HOME/daphne015-server-runtime-702155b"
+cd "$HOME/daphne015-server-runtime-75972de"
 sha256sum --check --strict SHA256SUMS
 ```
 
-Owner-only directory; all 26 payload-file checksums were verified on ONL.
+Owner-only directory; all 30 payload-file checksums were verified on ONL.
 Contents: exact server/Hermes/private libraries, redacted test evidence,
 matching Python bindings and privacy-filtered source exports. Start with `README.md`.
 Runtime archive SHA-256:
-`b2b05463c2944d4c94dd6e77accdd47c192cbbff575e8adbac80d57adb1099bd`.
+`2c2c8c39310f838fc93ee7b129204ec1f32272fdc35b12ed76d1ccea78e16e72`.
 
 `BUILD-METADATA.txt`, `LIVE-QUALIFICATION.json` and the archive's internal scope
 record the native/live qualification. Handoff checksum-manifest digest:
-`870e72b423283f5c74b4d66e3313031a328d6a41ce2afb6d89193f15fd206a78`.
+`9e330b487124094311ee621222900bce6e46294b5dd66221ec7dee918d5bbce3`.
 
 ## Source privacy and provenance
 
-The server export starts at **702155b**; the OS integration export at **7c51383**
+The server export starts at **75972de**; the OS integration export at **2dc221e**
 includes the reviewed image pin, systemd dependency and packaging guards.
-Only the build-prerequisite README differs inside their server subtrees;
-executable sources and schemas match. Known private MAC/IP
+Their entire server subtrees are identical. Known private MAC/IP
 literals in legacy examples/scripts/docs become placeholders; one serialized
 seed request is omitted. Production server/build sources are unchanged.
 The manifests list every redaction/omission and before/after hashes.
@@ -40,7 +40,8 @@ secret-audit guarantee. Private board configuration is not included.
 
 Git-less source rebuilds report their revision unavailable; they do not acquire
 the canonical binary's Git label. Both .proto source files remain unchanged.
-Previous handoff directories, including **eecff61/bffea24/3f636f4**, are retained unchanged.
+Previous handoff directories, including **702155b/eecff61/bffea24/3f636f4**, are retained unchanged.
+The previous 702155b manifest and all its payload hashes were rechecked on ONL.
 The old **13bc725** source snapshot
 was not privacy-filtered; do not redistribute it as address-free.
 
@@ -56,19 +57,21 @@ was not privacy-filtered; do not redistribute it as address-free.
 
 ## What passed?
 
-31 host and 31 native ARM software suites, 185 Python tests with each binding,
+32 host and 32 native ARM software suites, 197 Python tests with each binding,
 native compiled-metadata and live management-link checks, full
 self-trigger ABI 2.0 zero-bias configuration/bookkeeping, five-AFE alignment,
 all 40 spybuffer channels, and six telemetry/register regression suites pass.
 A native loader check proves use of packaged private libraries and existing OS
-libsystemd; all 127 packaging
+libsystemd; all 128 packaging
 tests and actual runtime staging pass. MAC/IP, private identity and the original
 FE configuration hash were preserved; no automatic server restarts occurred.
 Source exports were compared file-by-file with their base Git revisions;
 all unlisted files are byte-identical and modified Python/shell examples pass
 syntax checks. Known board MAC/IPv4 literals are absent from the handoff.
-The exported clock client also passes imports and its three-request read-only
-RPC check from ONL using existing Python 3.9.16, protobuf 6.33.5 and pyzmq 25.1.2.
+The exported kernel/OS, clock and build-metadata clients each pass their
+three-request read-only RPC checks from ONL using existing Python 3.9.16,
+protobuf 6.33.5 and pyzmq 25.1.2. One additional bookkeeping read confirms the
+same qualified process/boot and valid, unchanged applied-configuration hash.
 No Python packages were installed or upgraded.
 
 The normal application maintenance restart reloaded the same **3f17f1b**
@@ -86,7 +89,9 @@ No NTP or clock-setting changes were made. Successful reporting is not verified 
 Still pending: routed ABI 2.1/2.2 firmware, full-stream hardware tests, calibrated
 current measurements, Hermes delivery and a complete new image. External
 timing remains unready on this local-clock bench. Approved time-source and missing
-database/link assignments also remain open. No overall healthy-board claim.
+database/link assignments also remain open. Kernel/OS labels do not prove
+installed-rootfs integrity or boot-slot recovery. The 251-row Server Platform
+semantic audit is not closed. No overall healthy-board claim.
 
 No Vivado is needed for this userspace archive. Pending firmware synthesis
 still requires the qualified tools and a reachable Cooper build host.
