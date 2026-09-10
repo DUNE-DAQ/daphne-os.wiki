@@ -1,6 +1,7 @@
 Welcome to the daphne-os wiki!
 
 - [Building daphne-server and its clients](Building-daphne-server-and-clients)
+- [DAPHNE-015: CRC-checked 40-channel ADS1261 raw readout](DAPHNE-015-ADS1261-raw-readout)
 - [DAPHNE-015: responsive server bookkeeping](DAPHNE-015-server-bookkeeping)
 - [DAPHNE-015: observation-only temperature alarms](DAPHNE-015-temperature-alarms)
 - [DAPHNE-015: schematic-backed carrier telemetry and services](DAPHNE-015-carrier-telemetry-and-services)
