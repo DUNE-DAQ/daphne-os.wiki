@@ -1,7 +1,7 @@
 # Mezzanine status: deployed and tested without mezzanines
 
 DAPHNE-015 runs **79f6e5d**, connecting the cache to the server and client.
-The ONL bundle and image pin still contain **fb82e0a**; updating them is next.
+The matching **46-file ONL bundle** and image pin **cb8958c** are verified.
 No mezzanines are fitted.
 
 ## What is fixed?
@@ -44,9 +44,12 @@ No server fix or deployment retry was needed. Evidence is sealed in 83 files.
 
 Small commits: `6514092` driver, `97831dc` server/protocol, `79f6e5d` client.
 
-## Next
+## Runtime handoff and remaining work
 
-Update the exact runtime/ONL bundle and image pin. Physical readback, metrology and
+The exact packaged-library Kria loader, 142 packaging tests and six exported
+ONL clients (42 read-only exchanges) pass. Read the
+[bundle instructions](DAPHNE-015-qualified-server-runtime).
+Physical readback, metrology and
 protection tests require populated hardware. These remain open.
 
 With matching 79f6e5d bindings and an approved forward:

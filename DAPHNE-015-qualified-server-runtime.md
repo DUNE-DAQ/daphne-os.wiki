@@ -1,92 +1,76 @@
 # DAPHNE-015: tested server runtime
 
-ONL bundle: **fb82e0a**, with
-[SC-owned BiasEnable preserved by Configure](DAPHNE-015-AFE-global-and-SC-ownership).
-The board now runs [79f6e5d, live-tested without mezzanines](Mezzanine-status-candidate);
-its matching runtime handoff is pending. The bundle below is unchanged and lacks
-the new mezzanine correction.
-This is a **userspace bundle, not a new OS or firmware image**. No Vivado needed.
+Board and bundle: **79f6e5d**; image pin **cb8958c**.
+[Mezzanine correction and live tests](Mezzanine-status-candidate).
+This is a userspace bundle, **not an OS/firmware image. No Vivado needed.**
 
 ## Find and verify it
 
-On `np04-onl-004`:
+On np04-onl-004:
 
 ```bash
-cd "$HOME/daphne015-server-runtime-fb82e0a"
+cd "$HOME/daphne015-server-runtime-79f6e5d"
 sha256sum --check --strict SHA256SUMS
 ```
 
-Owner-only directory; all **41 payload files** and their hashes were verified
-on ONL. Start with `README.md`. It includes the exact server qualified for this bundle,
-unchanged Hermes/private libraries, matching Python bindings, qualification
-reports, source exports and read-only check helpers.
+Owner-only directory: **46 payload files plus the manifest**, all verified on ONL.
+Start with README.md: exact deployed server, unchanged Hermes/libraries, matching
+bindings, source exports and native/live qualification. OS libsystemd is unchanged.
 
 Runtime SHA-256:
-`932106f611ee2b5fdd274cd6956678e804a99d4ebb9b7dd1d2b1e50cd5866644`.
-Handoff manifest SHA-256:
-`88dd42bd333778aa4ef546da10e9412ffeb130eef52e5a2731a0ba49865732b5`.
+`efdb5159075852e31f2ef333e64f8a20071534bef876466713fdd0b027f39c1c`.
+Manifest SHA-256:
+`060fb8484a47870f6955e61e25d47a41f433b99bff16b18c95db4226dd1cf32e`.
 
-The previous **4e74f10** handoff is retained and all its hashes were rechecked.
-It does **not** contain the SC-enable correction. Earlier handoffs also remain;
-the old 13bc725 export was not privacy-filtered—do not redistribute it as address-free.
+## Run the read-only checks
 
-## What changed?
+Use existing Python 3.9, not default 3.6. No packages need installing.
 
-Configure no longer issues `setBiasEnable(true)`. SC owns the request;
-the server reports the enable bit separately from the BIASCTRL DAC setpoint.
-The explicit low-level enable command remains; dedicated SC authorization is
-still pending. The configuration fingerprint is now v2, recording
-`bias_enable_command=none`; a different hash is expected.
+```bash
+onl_report_file=$(mktemp)
+PYTHONDONTWRITEBYTECODE=1 python3.9 run-onl-checks.py > "$onl_report_file"
+python3.9 -c 'import json,sys; r=json.load(open(sys.argv[1])); print("PASS" if r["success"] else "FAIL", r["exchanges"], "exchanges;", ", ".join(r["results"]))' "$onl_report_file"
+```
 
-The qualified administrator-only update replaced the server without reloading
-the FPGA. Ordinary restart would propagate to runtime/firmware. Do not use it
-to preserve SC state: a fresh FPGA load clears enable, and Configure deliberately
-does not restore it. Normal AFE reset pulses/alignment remain.
+**Six checks / 42 exchanges passed:** AFE/SC, OS, clock, build, FPGA-health
+reporting and all five no-mezzanine status/calibration blocks. Actual CLI calls
+correctly return unavailable/exit 2. Bookkeeping brackets confirm the same
+process, boot and FE hash. No enable/configuration or firmware/network/time writes.
 
-## What passed?
+The helper extracts source and matching bindings privately beside the bundle.
+It pins this qualified process/boot/configuration; after a restart or change it
+fails deliberately and never repairs hardware. Details stay in the temporary
+report, not in the sealed bundle.
 
-- **33 host / 33 actual ARM suites; 216 Python tests per binding set.**
-- Both Configure orders, five-AFE alignment, all 40 spybuffer channels and
-  inherited register/telemetry checks. Enable1 was preserved; unchanged0 and
-  failure cases are synthetic-only, not physical transition tests.
-- 48 bookkeeping observations, 32 during Configure; maximum 288.4 ms.
-- Exact packaged-library ARM loader/help, actual staging and all **140 packaging
-  tests**. The previous runtime is rejected by the new source pin without mutation.
-- Five exported clients on ONL: **18 read-only exchanges**, including bookkeeping
-  before/after confirming the same process, boot and valid FE hash. Existing
-  Python 3.9.16/protobuf 6.33.5/pyzmq 25.1.2; no packages installed.
+## Build and staging
 
-The runtime uses existing OS `libsystemd.so.0`, tested at 255.21; it is not
-bundled or replaced. Firmware remains **3f17f1b / self-trigger ABI 2.0**.
-Source support for ABI2.1/2.2 is not live qualification of newly routed firmware.
-Native evidence predates deployment; the frozen live report records later
-maintenance. Packaging and ONL checks caused no board configuration writes,
-service restart or network/time changes.
+Server export base **79f6e5d**; OS integration **cb8958c**. Only the reviewed
+server guide differs between those commits; production/build sources and schemas
+are identical. User/uncommitted edits are excluded. Known MAC/IP examples use
+placeholders; one serialized seed is omitted per export. See source-export-audit.json.
+Modified exports are not exact Git snapshots or a general secret audit.
 
-## Sources and privacy
+[Build instructions](Building-daphne-server-and-clients) and the bundle README
+cover rebuilding/staging. **142 packaging tests** and actual staging pass; the
+old fb82e0a archive is rejected without replacing staged files. Staging does not
+build or flash an image.
 
-Server export base **fb82e0a**; OS integration base **1039f46**, including the
-required-server pin. Their server subtrees are identical. Production/build files
-and schemas match Git; uncommitted user changes are excluded.
+## Safety and limits
 
-Known board MAC/IP literals in examples/docs became placeholders, and one
-serialized seed request was omitted per export. Every file was independently
-compared with Git and all 13 modified Python/shell examples per export passed
-syntax checks. See the redaction manifests and `source-export-audit.json`.
-These are modified exports, not exact Git snapshots or a general secret audit.
-Git-less rebuilds report revision unavailable, not the canonical binary's Git label.
-Private board identity/network/service configuration is excluded.
+Configure preserves SC-owned BiasEnable. BIAS/BIASCTRL remain zero; enable1,
+offset2200/x1, trim0, VGAIN1700 and selectors0/0 are preserved. Normal AFE reset
+pulses remain. Ordinary runtime/service restart can reload the FPGA and clear
+enable; Configure deliberately does not re-enable it.
 
-## Limits
+Native: **34 host + 34 Kria C++ suites; 240 Python tests per binding**.
+Live: both AFE orders, alignment/all 40 channels, ADC and telemetry regressions.
+Packaged-library Kria loader/help passes; Hermes was not executed for that check.
+Health remains **12 PASS / 1 timing FAIL / 3 UNKNOWN**; the clock is unsynchronized.
 
-Final BIAS/BIASCTRL=0, offset2200/x1, trim0, VGAIN1700, enable1, selectors0/0.
-Health remains **12 PASS / 1 external-timing FAIL / 3 UNKNOWN**. A passing report
-does not mean a healthy board or verified bias voltage. The clock is unsynchronized.
+No fitted-mezzanine/metrology, Qt event-loop, SC authorization, physical
+enable/reset, full-stream/new-firmware or complete-image qualification is claimed.
+Firmware and CERN settings are unchanged.
 
-Still open: SC authorization, physical enable/reset transitions, mezzanine
-quality/calibration and other missing register producers, approved database/link
-assignments, suspect SFP wiring/population, Hermes delivery, routed new firmware,
-full-stream hardware and a complete OS image. The 251-row audit is not closed.
-
-[Read-only checks and SC ownership](DAPHNE-015-AFE-global-and-SC-ownership) ·
-[Build the server and clients](Building-daphne-server-and-clients).
+Previous **fb82e0a and 4e74f10** bundles remain byte-for-byte verified.
+Older handoffs remain too; the 13bc725 export was not privacy-filtered—do not
+redistribute it as address-free.

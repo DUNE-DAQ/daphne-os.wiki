@@ -2,7 +2,7 @@
 
 Historical driver-step evidence below. The subsequent [integrated candidate
 79f6e5d](Mezzanine-status-candidate) is deployed, with native Kria and live
-no-mezzanine/full regression tests passing. Its runtime handoff is pending.
+no-mezzanine/full regression tests passing. Its exact runtime/pin/ONL handoff is verified.
 
 Commit **6514092** adds a single per-block cache. A failed or stale acquisition
 cannot look like a valid old voltage/current reading. Control attempts invalidate

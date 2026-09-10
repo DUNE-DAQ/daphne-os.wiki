@@ -1,7 +1,7 @@
 Welcome to the daphne-os wiki!
 
 - [Building daphne-server and its clients](Building-daphne-server-and-clients)
-- [Mezzanine status: deployed, live-tested without mezzanines; bundle pending](Mezzanine-status-candidate)
+- [Mezzanine status: deployed, live-tested without mezzanines; ONL bundle verified](Mezzanine-status-candidate)
 - [Mezzanine monitoring cache: historical driver step](Mezzanine-monitoring-cache-driver)
 - [Mezzanine calibration readback: historical native qualification](Mezzanine-calibration-readback-candidate)
 - [DAPHNE-015: BiasEnable ownership and fresh AFE register readback](DAPHNE-015-AFE-global-and-SC-ownership)

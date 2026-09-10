@@ -17,7 +17,7 @@ or new interlock was introduced.
 
 The correction below was qualified and bundled as fb82e0a. It is retained in
 [currently deployed 79f6e5d](Mezzanine-status-candidate), with preservation tests
-repeated successfully. Its matching ONL handoff is pending.
+repeated successfully. Its matching 46-file ONL handoff is verified.
 
 **Deployed and verified:** server `fb82e0a` removes the unconditional
 `setBiasEnable(true)` from aggregate Configure and adds client checks.
@@ -51,24 +51,20 @@ removed; the explicit low-level enable command remains available.
 
 ## Check it on ONL
 
-The pinned command below reproduces the **fb82e0a** qualification. It correctly
-rejects the now-installed 79f6e5d build. Use matching new source/bindings once
-the new ONL handoff is published; do not bypass the revision check.
-
-Use the matching fb82e0a source/bindings. Five exported clients passed from ONL:
-18 read-only exchanges with before/after bookkeeping guards. The previous
+Use matching **79f6e5d** source/bindings. Six exported clients passed from ONL:
+42 read-only exchanges with before/after bookkeeping guards. The older
 4e74f10 bundle is unchanged and does not contain the ownership correction.
 
 ```bash
-cd "$HOME/daphne015-server-runtime-fb82e0a"
+cd "$HOME/daphne015-server-runtime-79f6e5d"
 sha256sum --check --strict SHA256SUMS
 source_inspect_dir=$(mktemp -d)
-tar -xzf daphne-server-source-fb82e0a.tar.gz -C "$source_inspect_dir"
+tar -xzf daphne-server-source-79f6e5d.tar.gz -C "$source_inspect_dir"
 PYTHONDONTWRITEBYTECODE=1 python3.9 \
   "$source_inspect_dir/daphne-server/scripts/verify_afe_global.py" \
   --endpoint tcp://NP04-DAPHNE-015.CERN.CH:40001 --proto-dir "$PWD" \
   --server-source "$source_inspect_dir/daphne-server" \
-  --expected-server-commit fb82e0a6f6607e9486a98ed6fc1a26b07b0b0665 \
+  --expected-server-commit 79f6e5d94ea23260a624d3b8b752d15ea475bda8 \
   --expected-build-id 0x3f17f1b --expected-abi 0x20000 --mode self-trigger
 ```
 

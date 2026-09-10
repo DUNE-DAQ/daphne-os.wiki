@@ -3,7 +3,7 @@
 This is the historical native qualification of **de420e0**, not deployed
 standalone. The correction is now included in
 [deployed 79f6e5d](Mezzanine-status-candidate), with live no-mezzanine checks
-passing. The ONL bundle/image pin still contain fb82e0a. No mezzanines are fitted.
+passing. Its exact runtime/image pin/ONL handoff are verified. No mezzanines are fitted.
 
 ## The bug
 
@@ -50,7 +50,7 @@ Native executable SHA-256:
 The subsequent [integrated status candidate 79f6e5d](Mezzanine-status-candidate)
 now handles coherent quality/time, failures and alert history, with native tests
 passed. It is deployed and live no-mezzanine/full regression passes; its runtime
-handoff remains pending. The native
+handoff is verified. The native
 proof above remains specific to **de420e0**. Physical readback and metrology need
 populated hardware.
 
