@@ -1,6 +1,7 @@
 # DAPHNE-015: kernel and OS metadata
 
-Server **75972de** is deployed and tested; firmware remains **3f17f1b / ABI 2.0**.
+Introduced in **75972de**, retained and retested in deployed **78504f1**;
+firmware remains **3f17f1b / ABI 2.0**.
 This adds version reporting, not a new OS image.
 
 ## What can we read?
@@ -19,16 +20,16 @@ Boot slot, boot marked-good, reset cause and watchdog health remain separate gap
 ## Check it from ONL
 
 ```bash
-cd "$HOME/daphne015-server-runtime-75972de"
+cd "$HOME/daphne015-server-runtime-78504f1"
 sha256sum --check --strict SHA256SUMS
 source_inspect_dir=$(mktemp -d)
-tar -xzf daphne-server-source-75972de.tar.gz -C "$source_inspect_dir"
+tar -xzf daphne-server-source-78504f1.tar.gz -C "$source_inspect_dir"
 PYTHONDONTWRITEBYTECODE=1 python3.9 \
   "$source_inspect_dir/daphne-server/scripts/verify_host_software.py" \
   --endpoint tcp://NP04-DAPHNE-015.CERN.CH:40001 \
   --proto-dir "$PWD" \
   --server-source "$source_inspect_dir/daphne-server" \
-  --expected-server-commit 75972de44150fb164886522ea79592a2cc638a1e
+  --expected-server-commit 78504f11dec0ebc5971bd0bbc9ba8b3f76ca89cd
 ```
 
 This uses the existing CERN connection: one bookkeeping and two ordinary status
@@ -39,9 +40,9 @@ client. Default Python 3.6 is too old. No Vivado is needed.
 
 ## What passed, and what remains?
 
-32 host and 32 actual ARM suites; 197 Python tests per binding; native and live
+33 host and 33 actual ARM suites; 203 Python tests per binding; native and live
 OS metadata; full zero-BIAS configuration, five-AFE alignment, all 40 spybuffer
-channels and existing telemetry/register regression. Runtime loader, 128
+channels and existing telemetry/register regression. Runtime loader, 140
 packaging tests, actual staging and ONL client checks pass. CERN settings and
 the final applied front-end configuration were preserved.
 
